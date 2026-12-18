@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="268" viewBox="0 0 760 268" role="img" aria-label="GateLinear Tier 3 ll_fp32w dispatch before and after this PR">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L8,5 L0,9 z" fill="#57606a"/></marker>
+<marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L8,5 L0,9 z" fill="#0d6e54"/></marker>
+</defs>
+<rect x="0.5" y="0.5" width="759" height="267" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="20" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2328">GateLinear Tier 3 Dispatch Under torch.compile on SM12x</text>
+<rect x="18" y="42" width="724" height="84" rx="8" fill="#fff5f5" stroke="#f8b4b4"/>
+<text x="30" y="60" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#9b1c1c">BEFORE (main)</text>
+<rect x="30" y="69" width="160" height="44" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+<text x="110" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1f2328">GateLinear(x)</text>
+<text x="110" y="104" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#57606a">FP32 weight · SM12x</text>
+<line x1="190" y1="91" x2="220" y2="91" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="224" y="69" width="224" height="44" rx="6" fill="#ffffff" stroke="#f8b4b4"/>
+<text x="336" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#9b1c1c">allow_ll_fp32w_gemm = False</text>
+<text x="336" y="104" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#57606a">SM90/SM100 only; Python M-branch</text>
+<line x1="448" y1="91" x2="478" y2="91" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="482" y="69" width="246" height="44" rx="6" fill="#fde8e8" stroke="#f8b4b4"/>
+<text x="605" y="88" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#9b1c1c">x.to(fp32) + cuBLAS F.linear</text>
+<text x="605" y="104" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#7f1d1d">2 kernels · 508.4 µs (54 pts, M≤16)</text>
+<rect x="18" y="138" width="724" height="114" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+<text x="30" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#065f46">AFTER (this PR)</text>
+<rect x="30" y="177" width="142" height="48" rx="6" fill="#ffffff" stroke="#a7f3d0"/>
+<text x="101" y="197" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1f2328">GateLinear(x)</text>
+<text x="101" y="213" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#065f46">SM12x enabled</text>
+<line x1="172" y1="201" x2="198" y2="201" stroke="#0d6e54" stroke-width="1.5" marker-end="url(#arr-g)"/>
+<rect x="202" y="171" width="230" height="60" rx="6" fill="#ffffff" stroke="#0d6e54" stroke-width="1.4"/>
+<text x="317" y="191" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="700" fill="#065f46">vllm::ll_fp32w_router_gemm_dispatch</text>
+<text x="317" y="207" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#1f2328">Opaque custom op (fullgraph safe)</text>
+<text x="317" y="221" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" fill="#57606a">Runtime M check · M=0 &amp; contiguous safe</text>
+<path d="M 432 190 L 456 190 L 456 177 L 478 177" fill="none" stroke="#0d6e54" stroke-width="1.5" marker-end="url(#arr-g)"/>
+<path d="M 432 212 L 456 212 L 456 226 L 478 226" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="482" y="156" width="246" height="40" rx="6" fill="#0d6e54"/>
+<text x="605" y="173" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#ffffff">LL_FP32W_GEMM_KERNEL</text>
+<text x="605" y="188" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#d1fae5">2D, M≤16 bf16/fp16 (≤4 fp32) · 179.3 µs (2.84×)</text>
+<rect x="482" y="205" width="246" height="38" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+<text x="605" y="221" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#1f2328">bf16x3 (SM90/100) / F.linear</text>
+<text x="605" y="235" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" fill="#57606a">M &gt; limit or &gt;2D · zero regressions</text>
+</svg>
