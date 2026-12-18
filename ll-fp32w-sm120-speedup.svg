@@ -1,195 +1,283 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="396" viewBox="0 0 760 396" role="img" aria-label="SM120 ll_fp32w speedup over cuBLAS across 9 MoE router shapes">
-<rect x="0.5" y="0.5" width="759" height="395" rx="10" fill="#ffffff" stroke="#d0d7de"/>
-<text x="20" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1f2328">SM120 (RTX PRO 6000) ll_fp32w Speedup vs cuBLAS (BF16 in, FP32 weights/out)</text>
-<text x="20" y="48" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#57606a">CUDA graph, 200 replays, median of 7 runs · Python 3.13.15, torch 2.14.0+cu130 · max abs err ≤ 2.86e-6</text>
-<rect x="186" y="58" width="380" height="18" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/>
-<text x="376.0" y="70.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#065f46">SM12x ll_fp32w active (M ≤ 16): 54/54 wins · 2.84× aggregate</text>
-<rect x="588" y="58" width="124" height="18" rx="4" fill="#f6f8fa" stroke="#d0d7de"/>
-<text x="650.0" y="70.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#57606a">cuBLAS fallback</text>
-<text x="20" y="86" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#57606a">Model (K × N)</text>
-<text x="216.0" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1f2328">M=1</text>
-<text x="280.0" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1f2328">M=2</text>
-<text x="344.0" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1f2328">M=4</text>
-<text x="408.0" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1f2328">M=8</text>
-<text x="472.0" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1f2328">M=12</text>
-<text x="536.0" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1f2328">M=16</text>
-<text x="618.0" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1f2328">M=24</text>
-<text x="682.0" y="86" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#1f2328">M=32</text>
-<line x1="575.0" y1="58" x2="575.0" y2="364" stroke="#57606a" stroke-width="1.5" stroke-dasharray="4,3"/>
-<text x="20" y="109" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2328">DS-V2-Lite</text>
-<text x="174" y="109" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#57606a">2048×64</text>
-<rect x="186" y="93" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="216.0" y="109" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">3.66×</text>
-<rect x="250" y="93" width="60" height="25" rx="4" fill="#0d6e54" stroke="#0b5c46" stroke-width="0.8"/>
-<text x="280.0" y="109" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">6.60×</text>
-<rect x="314" y="93" width="60" height="25" rx="4" fill="#0d6e54" stroke="#0b5c46" stroke-width="0.8"/>
-<text x="344.0" y="109" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">5.52×</text>
-<rect x="378" y="93" width="60" height="25" rx="4" fill="#0d6e54" stroke="#0b5c46" stroke-width="0.8"/>
-<text x="408.0" y="109" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">4.67×</text>
-<rect x="442" y="93" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="472.0" y="109" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">3.55×</text>
-<rect x="506" y="93" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="536.0" y="109" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">3.00×</text>
-<rect x="588" y="93" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="618.0" y="109" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">2.30×</text>
-<rect x="652" y="93" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="682.0" y="109" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">2.10×</text>
-<rect x="14" y="122" width="166" height="26" rx="4" fill="#f6f8fa"/>
-<text x="20" y="139" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2328">MiniMax-M2</text>
-<text x="174" y="139" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#57606a">3072×256</text>
-<rect x="186" y="123" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="216.0" y="139" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">2.48×</text>
-<rect x="250" y="123" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="280.0" y="139" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">3.55×</text>
-<rect x="314" y="123" width="60" height="25" rx="4" fill="#0d6e54" stroke="#0b5c46" stroke-width="0.8"/>
-<text x="344.0" y="139" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">4.04×</text>
-<rect x="378" y="123" width="60" height="25" rx="4" fill="#0d6e54" stroke="#0b5c46" stroke-width="0.8"/>
-<text x="408.0" y="139" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">5.08×</text>
-<rect x="442" y="123" width="60" height="25" rx="4" fill="#0d6e54" stroke="#0b5c46" stroke-width="0.8"/>
-<text x="472.0" y="139" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">4.03×</text>
-<rect x="506" y="123" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="536.0" y="139" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">2.42×</text>
-<rect x="588" y="123" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="618.0" y="139" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">1.69×</text>
-<rect x="652" y="123" width="60" height="25" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
-<text x="682.0" y="139" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#166534">1.43×</text>
-<text x="20" y="169" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2328">ML5-Nano</text>
-<text x="174" y="169" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#57606a">3072×512</text>
-<rect x="186" y="153" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="216.0" y="169" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">2.32×</text>
-<rect x="250" y="153" width="60" height="25" rx="4" fill="#0d6e54" stroke="#0b5c46" stroke-width="0.8"/>
-<text x="280.0" y="169" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">5.76×</text>
-<rect x="314" y="153" width="60" height="25" rx="4" fill="#0d6e54" stroke="#0b5c46" stroke-width="0.8"/>
-<text x="344.0" y="169" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">4.46×</text>
-<rect x="378" y="153" width="60" height="25" rx="4" fill="#0d6e54" stroke="#0b5c46" stroke-width="0.8"/>
-<text x="408.0" y="169" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">4.48×</text>
-<rect x="442" y="153" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="472.0" y="169" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">2.89×</text>
-<rect x="506" y="153" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="536.0" y="169" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">1.85×</text>
-<rect x="588" y="153" width="60" height="25" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
-<text x="618.0" y="169" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#166534">1.41×</text>
-<rect x="652" y="153" width="60" height="25" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
-<text x="682.0" y="169" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#166534">1.28×</text>
-<rect x="14" y="182" width="166" height="26" rx="4" fill="#f6f8fa"/>
-<text x="20" y="199" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2328">GLM-4.5-Air</text>
-<text x="174" y="199" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#57606a">4096×128</text>
-<rect x="186" y="183" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="216.0" y="199" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">3.08×</text>
-<rect x="250" y="183" width="60" height="25" rx="4" fill="#0d6e54" stroke="#0b5c46" stroke-width="0.8"/>
-<text x="280.0" y="199" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">5.63×</text>
-<rect x="314" y="183" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="344.0" y="199" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">3.90×</text>
-<rect x="378" y="183" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="408.0" y="199" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">3.48×</text>
-<rect x="442" y="183" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="472.0" y="199" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">2.48×</text>
-<rect x="506" y="183" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="536.0" y="199" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">2.15×</text>
-<rect x="588" y="183" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="618.0" y="199" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">1.59×</text>
-<rect x="652" y="183" width="60" height="25" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
-<text x="682.0" y="199" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#166534">1.27×</text>
-<text x="20" y="229" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2328">GLM-4.5</text>
-<text x="174" y="229" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#57606a">5120×160</text>
-<rect x="186" y="213" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="216.0" y="229" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">2.98×</text>
-<rect x="250" y="213" width="60" height="25" rx="4" fill="#0d6e54" stroke="#0b5c46" stroke-width="0.8"/>
-<text x="280.0" y="229" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">4.42×</text>
-<rect x="314" y="213" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="344.0" y="229" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">3.77×</text>
-<rect x="378" y="213" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="408.0" y="229" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">2.41×</text>
-<rect x="442" y="213" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="472.0" y="229" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">2.67×</text>
-<rect x="506" y="213" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="536.0" y="229" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">2.27×</text>
-<rect x="588" y="213" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="618.0" y="229" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">2.35×</text>
-<rect x="652" y="213" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="682.0" y="229" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">2.06×</text>
-<rect x="14" y="242" width="166" height="26" rx="4" fill="#f6f8fa"/>
-<text x="20" y="259" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2328">GLM-5-128</text>
-<text x="174" y="259" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#57606a">6144×128</text>
-<rect x="186" y="243" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="216.0" y="259" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">3.21×</text>
-<rect x="250" y="243" width="60" height="25" rx="4" fill="#0d6e54" stroke="#0b5c46" stroke-width="0.8"/>
-<text x="280.0" y="259" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">5.72×</text>
-<rect x="314" y="243" width="60" height="25" rx="4" fill="#0d6e54" stroke="#0b5c46" stroke-width="0.8"/>
-<text x="344.0" y="259" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">4.05×</text>
-<rect x="378" y="243" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="408.0" y="259" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">3.03×</text>
-<rect x="442" y="243" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="472.0" y="259" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">2.48×</text>
-<rect x="506" y="243" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="536.0" y="259" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">1.93×</text>
-<rect x="588" y="243" width="60" height="25" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
-<text x="618.0" y="259" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#166534">1.41×</text>
-<rect x="652" y="243" width="60" height="25" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
-<text x="682.0" y="259" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#166534">1.11×</text>
-<text x="20" y="289" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2328">GLM-5</text>
-<text x="174" y="289" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#57606a">6144×256</text>
-<rect x="186" y="273" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="216.0" y="289" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">2.49×</text>
-<rect x="250" y="273" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="280.0" y="289" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">3.83×</text>
-<rect x="314" y="273" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="344.0" y="289" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">3.08×</text>
-<rect x="378" y="273" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="408.0" y="289" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">2.59×</text>
-<rect x="442" y="273" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="472.0" y="289" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">2.20×</text>
-<rect x="506" y="273" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="536.0" y="289" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">1.85×</text>
-<rect x="588" y="273" width="60" height="25" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
-<text x="618.0" y="289" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#166534">1.35×</text>
-<rect x="652" y="273" width="60" height="25" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
-<text x="682.0" y="289" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#166534">1.14×</text>
-<rect x="14" y="302" width="166" height="26" rx="4" fill="#f6f8fa"/>
-<text x="20" y="319" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2328">DS-V3/R1</text>
-<text x="174" y="319" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#57606a">7168×256</text>
-<rect x="186" y="303" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="216.0" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">2.51×</text>
-<rect x="250" y="303" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="280.0" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">3.60×</text>
-<rect x="314" y="303" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="344.0" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">3.08×</text>
-<rect x="378" y="303" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="408.0" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">2.02×</text>
-<rect x="442" y="303" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="472.0" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">2.04×</text>
-<rect x="506" y="303" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="536.0" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">1.70×</text>
-<rect x="588" y="303" width="60" height="25" rx="4" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
-<text x="618.0" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#166534">1.14×</text>
-<rect x="652" y="303" width="60" height="25" rx="4" fill="#fde8e8" stroke="#f8b4b4" stroke-width="0.8"/>
-<text x="682.0" y="319" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#9b1c1c">0.97×</text>
-<text x="20" y="349" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1f2328">Kimi-K2</text>
-<text x="174" y="349" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#57606a">7168×384</text>
-<rect x="186" y="333" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="216.0" y="349" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">2.40×</text>
-<rect x="250" y="333" width="60" height="25" rx="4" fill="#0d6e54" stroke="#0b5c46" stroke-width="0.8"/>
-<text x="280.0" y="349" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">4.64×</text>
-<rect x="314" y="333" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="344.0" y="349" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">3.39×</text>
-<rect x="378" y="333" width="60" height="25" rx="4" fill="#1f9d78" stroke="#178062" stroke-width="0.8"/>
-<text x="408.0" y="349" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#ffffff">2.76×</text>
-<rect x="442" y="333" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="472.0" y="349" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">1.68×</text>
-<rect x="506" y="333" width="60" height="25" rx="4" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
-<text x="536.0" y="349" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#065f46">1.52×</text>
-<rect x="588" y="333" width="60" height="25" rx="4" fill="#fde8e8" stroke="#f8b4b4" stroke-width="0.8"/>
-<text x="618.0" y="349" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#9b1c1c">0.89×</text>
-<rect x="652" y="333" width="60" height="25" rx="4" fill="#fde8e8" stroke="#f8b4b4" stroke-width="0.8"/>
-<text x="682.0" y="349" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#9b1c1c">0.74×</text>
-<rect x="20" y="372" width="12" height="12" rx="2.5" fill="#0d6e54" stroke="#8c959f" stroke-width="0.5"/>
-<text x="36" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#57606a">≥ 4.0×</text>
-<rect x="89.0" y="372" width="12" height="12" rx="2.5" fill="#1f9d78" stroke="#8c959f" stroke-width="0.5"/>
-<text x="105.0" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#57606a">2.5–4.0×</text>
-<rect x="171.0" y="372" width="12" height="12" rx="2.5" fill="#a7f3d0" stroke="#8c959f" stroke-width="0.5"/>
-<text x="187.0" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#57606a">1.5–2.5×</text>
-<rect x="253.0" y="372" width="12" height="12" rx="2.5" fill="#dcfce7" stroke="#8c959f" stroke-width="0.5"/>
-<text x="269.0" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#57606a">1.0–1.5×</text>
-<rect x="335.0" y="372" width="12" height="12" rx="2.5" fill="#fde8e8" stroke="#8c959f" stroke-width="0.5"/>
-<text x="351.0" y="382" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" fill="#57606a">&lt; 1.0× (cuBLAS faster)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="504" viewBox="0 0 760 504" role="img" aria-label="SM120 ll_fp32w speedup and latency heatmap vs cuBLAS across 9 MoE router shapes">
+<rect x="0.5" y="0.5" width="759" height="503" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+<text x="18" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1f2328">SM120 (RTX PRO 6000): ll_fp32w Router GEMM Speedup &amp; Latency vs cuBLAS</text>
+<text x="18" y="45" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.8" fill="#57606a">BF16 in, FP32 weights/out · CUDA graph (200 replays, median of 7) · baseline: F.linear(x.float(), w) · max abs err ≤ 2.86e-6</text>
+<rect x="18" y="56" width="184" height="23" rx="5" fill="#ecfdf5" stroke="#a7f3d0"/>
+<text x="110" y="71.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#065f46">54/54 wins at M ≤ 16 (BF16)</text>
+<rect x="210" y="56" width="234" height="23" rx="5" fill="#ecfdf5" stroke="#a7f3d0"/>
+<text x="327" y="71.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="700" fill="#065f46">508.4 → 179.3 µs (2.84× total)</text>
+<rect x="452" y="56" width="290" height="23" rx="5" fill="#fff5f5" stroke="#fecaca"/>
+<text x="597" y="71.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#991b1b">M ≥ 24: K=7168 drops to 0.74×–0.97× → cap M ≤ 16</text>
+<rect x="595" y="88" width="147" height="349" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+<rect x="170" y="88" width="409" height="18" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/>
+<text x="374.5" y="100.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#065f46">Active on SM12x (ll_fp32w · M ≤ 16)</text>
+<text x="668.5" y="100.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#475569">cuBLAS fallback</text>
+<line x1="588" y1="88" x2="588" y2="435" stroke="#475569" stroke-width="1.4" stroke-dasharray="4,3"/>
+<text x="18" y="117" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#57606a">Model</text>
+<text x="160" y="117" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#57606a">K×N</text>
+<text x="202.0" y="117" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1f2328">M=1</text>
+<text x="271.0" y="117" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1f2328">M=2</text>
+<text x="340.0" y="117" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1f2328">M=4</text>
+<text x="409.0" y="117" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1f2328">M=8</text>
+<text x="478.0" y="117" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1f2328">M=12</text>
+<text x="547.0" y="117" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1f2328">M=16</text>
+<text x="633.0" y="117" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1f2328">M=24</text>
+<text x="702.0" y="117" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#1f2328">M=32</text>
+<text x="18" y="141.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1f2328">DS-V2-Lite</text>
+<text x="160" y="141.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#57606a">2048×64</text>
+<rect x="170" y="122" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="202.0" y="136" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">3.66×</text>
+<text x="202.0" y="147.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">3.1→0.9µs</text>
+<rect x="239" y="122" width="64" height="31" rx="4.5" fill="#0b6b50" stroke="#08543f" stroke-width="0.8"/>
+<text x="271.0" y="136" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">6.60×</text>
+<text x="271.0" y="147.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#bbf7d0">6.1→0.9µs</text>
+<rect x="308" y="122" width="64" height="31" rx="4.5" fill="#0b6b50" stroke="#08543f" stroke-width="0.8"/>
+<text x="340.0" y="136" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">5.52×</text>
+<text x="340.0" y="147.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#bbf7d0">6.2→1.1µs</text>
+<rect x="377" y="122" width="64" height="31" rx="4.5" fill="#0b6b50" stroke="#08543f" stroke-width="0.8"/>
+<text x="409.0" y="136" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">4.67×</text>
+<text x="409.0" y="147.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#bbf7d0">6.4→1.4µs</text>
+<rect x="446" y="122" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="478.0" y="136" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">3.55×</text>
+<text x="478.0" y="147.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">6.6→1.9µs</text>
+<rect x="515" y="122" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="547.0" y="136" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">3.00×</text>
+<text x="547.0" y="147.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">6.7→2.2µs</text>
+<rect x="601" y="122" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="633.0" y="136" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">2.30×</text>
+<text x="633.0" y="147.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">6.8→2.9µs</text>
+<rect x="670" y="122" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="702.0" y="136" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">2.10×</text>
+<text x="702.0" y="147.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">6.8→3.2µs</text>
+<rect x="14" y="156" width="150" height="33" rx="4" fill="#f6f8fa"/>
+<text x="18" y="176.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1f2328">MiniMax-M2</text>
+<text x="160" y="176.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#57606a">3072×256</text>
+<rect x="170" y="157" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="202.0" y="171" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">2.48×</text>
+<text x="202.0" y="182.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">4.0→1.6µs</text>
+<rect x="239" y="157" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="271.0" y="171" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">3.55×</text>
+<text x="271.0" y="182.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">7.7→2.2µs</text>
+<rect x="308" y="157" width="64" height="31" rx="4.5" fill="#0b6b50" stroke="#08543f" stroke-width="0.8"/>
+<text x="340.0" y="171" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">4.04×</text>
+<text x="340.0" y="182.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#bbf7d0">8.0→2.0µs</text>
+<rect x="377" y="157" width="64" height="31" rx="4.5" fill="#0b6b50" stroke="#08543f" stroke-width="0.8"/>
+<text x="409.0" y="171" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">5.08×</text>
+<text x="409.0" y="182.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#bbf7d0">14.8→2.9µs</text>
+<rect x="446" y="157" width="64" height="31" rx="4.5" fill="#0b6b50" stroke="#08543f" stroke-width="0.8"/>
+<text x="478.0" y="171" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">4.03×</text>
+<text x="478.0" y="182.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#bbf7d0">13.1→3.3µs</text>
+<rect x="515" y="157" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="547.0" y="171" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">2.42×</text>
+<text x="547.0" y="182.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">8.8→3.6µs</text>
+<rect x="601" y="157" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="633.0" y="171" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">1.69×</text>
+<text x="633.0" y="182.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">8.5→5.0µs</text>
+<rect x="670" y="157" width="64" height="31" rx="4.5" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
+<text x="702.0" y="171" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#14532d">1.43×</text>
+<text x="702.0" y="182.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#15803d">8.7→6.1µs</text>
+<text x="18" y="211.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1f2328">ML5-Nano</text>
+<text x="160" y="211.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#57606a">3072×512</text>
+<rect x="170" y="192" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="202.0" y="206" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">2.32×</text>
+<text x="202.0" y="217.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">4.4→1.9µs</text>
+<rect x="239" y="192" width="64" height="31" rx="4.5" fill="#0b6b50" stroke="#08543f" stroke-width="0.8"/>
+<text x="271.0" y="206" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">5.76×</text>
+<text x="271.0" y="217.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#bbf7d0">11.6→2.0µs</text>
+<rect x="308" y="192" width="64" height="31" rx="4.5" fill="#0b6b50" stroke="#08543f" stroke-width="0.8"/>
+<text x="340.0" y="206" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">4.46×</text>
+<text x="340.0" y="217.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#bbf7d0">12.5→2.8µs</text>
+<rect x="377" y="192" width="64" height="31" rx="4.5" fill="#0b6b50" stroke="#08543f" stroke-width="0.8"/>
+<text x="409.0" y="206" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">4.48×</text>
+<text x="409.0" y="217.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#bbf7d0">15.1→3.4µs</text>
+<rect x="446" y="192" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="478.0" y="206" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">2.89×</text>
+<text x="478.0" y="217.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">13.4→4.7µs</text>
+<rect x="515" y="192" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="547.0" y="206" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">1.85×</text>
+<text x="547.0" y="217.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">12.4→6.7µs</text>
+<rect x="601" y="192" width="64" height="31" rx="4.5" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
+<text x="633.0" y="206" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#14532d">1.41×</text>
+<text x="633.0" y="217.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#15803d">13.5→9.6µs</text>
+<rect x="670" y="192" width="64" height="31" rx="4.5" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
+<text x="702.0" y="206" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#14532d">1.28×</text>
+<text x="702.0" y="217.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#15803d">13.8→10.7µs</text>
+<rect x="14" y="226" width="150" height="33" rx="4" fill="#f6f8fa"/>
+<text x="18" y="246.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1f2328">GLM-4.5-Air</text>
+<text x="160" y="246.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#57606a">4096×128</text>
+<rect x="170" y="227" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="202.0" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">3.08×</text>
+<text x="202.0" y="252.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">4.0→1.3µs</text>
+<rect x="239" y="227" width="64" height="31" rx="4.5" fill="#0b6b50" stroke="#08543f" stroke-width="0.8"/>
+<text x="271.0" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">5.63×</text>
+<text x="271.0" y="252.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#bbf7d0">8.1→1.4µs</text>
+<rect x="308" y="227" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="340.0" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">3.90×</text>
+<text x="340.0" y="252.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">7.3→1.9µs</text>
+<rect x="377" y="227" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="409.0" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">3.48×</text>
+<text x="409.0" y="252.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">7.7→2.2µs</text>
+<rect x="446" y="227" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="478.0" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">2.48×</text>
+<text x="478.0" y="252.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">7.9→3.2µs</text>
+<rect x="515" y="227" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="547.0" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">2.15×</text>
+<text x="547.0" y="252.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">8.2→3.8µs</text>
+<rect x="601" y="227" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="633.0" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">1.59×</text>
+<text x="633.0" y="252.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">7.5→4.7µs</text>
+<rect x="670" y="227" width="64" height="31" rx="4.5" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
+<text x="702.0" y="241" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#14532d">1.27×</text>
+<text x="702.0" y="252.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#15803d">7.7→6.0µs</text>
+<text x="18" y="281.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1f2328">GLM-4.5</text>
+<text x="160" y="281.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#57606a">5120×160</text>
+<rect x="170" y="262" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="202.0" y="276" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">2.98×</text>
+<text x="202.0" y="287.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">4.5→1.5µs</text>
+<rect x="239" y="262" width="64" height="31" rx="4.5" fill="#0b6b50" stroke="#08543f" stroke-width="0.8"/>
+<text x="271.0" y="276" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">4.42×</text>
+<text x="271.0" y="287.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#bbf7d0">9.2→2.1µs</text>
+<rect x="308" y="262" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="340.0" y="276" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">3.77×</text>
+<text x="340.0" y="287.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">8.8→2.3µs</text>
+<rect x="377" y="262" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="409.0" y="276" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">2.41×</text>
+<text x="409.0" y="287.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">9.1→3.8µs</text>
+<rect x="446" y="262" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="478.0" y="276" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">2.67×</text>
+<text x="478.0" y="287.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">9.4→3.5µs</text>
+<rect x="515" y="262" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="547.0" y="276" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">2.27×</text>
+<text x="547.0" y="287.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">9.7→4.3µs</text>
+<rect x="601" y="262" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="633.0" y="276" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">2.35×</text>
+<text x="633.0" y="287.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">12.8→5.5µs</text>
+<rect x="670" y="262" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="702.0" y="276" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">2.06×</text>
+<text x="702.0" y="287.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">13.2→6.4µs</text>
+<rect x="14" y="296" width="150" height="33" rx="4" fill="#f6f8fa"/>
+<text x="18" y="316.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1f2328">GLM-5-128</text>
+<text x="160" y="316.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#57606a">6144×128</text>
+<rect x="170" y="297" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="202.0" y="311" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">3.21×</text>
+<text x="202.0" y="322.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">4.7→1.4µs</text>
+<rect x="239" y="297" width="64" height="31" rx="4.5" fill="#0b6b50" stroke="#08543f" stroke-width="0.8"/>
+<text x="271.0" y="311" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">5.72×</text>
+<text x="271.0" y="322.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#bbf7d0">10.4→1.8µs</text>
+<rect x="308" y="297" width="64" height="31" rx="4.5" fill="#0b6b50" stroke="#08543f" stroke-width="0.8"/>
+<text x="340.0" y="311" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">4.05×</text>
+<text x="340.0" y="322.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#bbf7d0">8.7→2.1µs</text>
+<rect x="377" y="297" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="409.0" y="311" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">3.03×</text>
+<text x="409.0" y="322.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">9.1→3.0µs</text>
+<rect x="446" y="297" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="478.0" y="311" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">2.48×</text>
+<text x="478.0" y="322.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">9.3→3.8µs</text>
+<rect x="515" y="297" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="547.0" y="311" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">1.93×</text>
+<text x="547.0" y="322.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">9.8→5.1µs</text>
+<rect x="601" y="297" width="64" height="31" rx="4.5" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
+<text x="633.0" y="311" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#14532d">1.41×</text>
+<text x="633.0" y="322.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#15803d">9.2→6.5µs</text>
+<rect x="670" y="297" width="64" height="31" rx="4.5" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
+<text x="702.0" y="311" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#14532d">1.11×</text>
+<text x="702.0" y="322.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#15803d">9.4→8.5µs</text>
+<text x="18" y="351.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1f2328">GLM-5</text>
+<text x="160" y="351.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#57606a">6144×256</text>
+<rect x="170" y="332" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="202.0" y="346" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">2.49×</text>
+<text x="202.0" y="357.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">4.9→2.0µs</text>
+<rect x="239" y="332" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="271.0" y="346" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">3.83×</text>
+<text x="271.0" y="357.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">9.7→2.5µs</text>
+<rect x="308" y="332" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="340.0" y="346" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">3.08×</text>
+<text x="340.0" y="357.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">9.8→3.2µs</text>
+<rect x="377" y="332" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="409.0" y="346" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">2.59×</text>
+<text x="409.0" y="357.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">10.2→3.9µs</text>
+<rect x="446" y="332" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="478.0" y="346" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">2.20×</text>
+<text x="478.0" y="357.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">10.5→4.8µs</text>
+<rect x="515" y="332" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="547.0" y="346" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">1.85×</text>
+<text x="547.0" y="357.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">10.8→5.8µs</text>
+<rect x="601" y="332" width="64" height="31" rx="4.5" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
+<text x="633.0" y="346" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#14532d">1.35×</text>
+<text x="633.0" y="357.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#15803d">10.9→8.1µs</text>
+<rect x="670" y="332" width="64" height="31" rx="4.5" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
+<text x="702.0" y="346" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#14532d">1.14×</text>
+<text x="702.0" y="357.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#15803d">11.2→9.9µs</text>
+<rect x="14" y="366" width="150" height="33" rx="4" fill="#f6f8fa"/>
+<text x="18" y="386.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1f2328">DS-V3/R1</text>
+<text x="160" y="386.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#57606a">7168×256</text>
+<rect x="170" y="367" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="202.0" y="381" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">2.51×</text>
+<text x="202.0" y="392.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">5.5→2.2µs</text>
+<rect x="239" y="367" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="271.0" y="381" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">3.60×</text>
+<text x="271.0" y="392.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">10.0→2.8µs</text>
+<rect x="308" y="367" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="340.0" y="381" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">3.08×</text>
+<text x="340.0" y="392.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">10.2→3.3µs</text>
+<rect x="377" y="367" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="409.0" y="381" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">2.02×</text>
+<text x="409.0" y="392.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">10.5→5.2µs</text>
+<rect x="446" y="367" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="478.0" y="381" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">2.04×</text>
+<text x="478.0" y="392.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">10.8→5.3µs</text>
+<rect x="515" y="367" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="547.0" y="381" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">1.70×</text>
+<text x="547.0" y="392.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">11.2→6.6µs</text>
+<rect x="601" y="367" width="64" height="31" rx="4.5" fill="#dcfce7" stroke="#86efac" stroke-width="0.8"/>
+<text x="633.0" y="381" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#14532d">1.14×</text>
+<text x="633.0" y="392.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#15803d">11.3→9.9µs</text>
+<rect x="670" y="367" width="64" height="31" rx="4.5" fill="#fee2e2" stroke="#fca5a5" stroke-width="0.8"/>
+<text x="702.0" y="381" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#991b1b">0.97×</text>
+<text x="702.0" y="392.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#b91c1c">11.5→11.8µs</text>
+<text x="18" y="421.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#1f2328">Kimi-K2</text>
+<text x="160" y="421.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#57606a">7168×384</text>
+<rect x="170" y="402" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="202.0" y="416" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">2.40×</text>
+<text x="202.0" y="427.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">6.5→2.7µs</text>
+<rect x="239" y="402" width="64" height="31" rx="4.5" fill="#0b6b50" stroke="#08543f" stroke-width="0.8"/>
+<text x="271.0" y="416" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">4.64×</text>
+<text x="271.0" y="427.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#bbf7d0">15.3→3.3µs</text>
+<rect x="308" y="402" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="340.0" y="416" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">3.39×</text>
+<text x="340.0" y="427.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">15.6→4.6µs</text>
+<rect x="377" y="402" width="64" height="31" rx="4.5" fill="#1b9470" stroke="#147a5b" stroke-width="0.8"/>
+<text x="409.0" y="416" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#ffffff">2.76×</text>
+<text x="409.0" y="427.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#d1fae5">16.2→5.9µs</text>
+<rect x="446" y="402" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="478.0" y="416" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">1.68×</text>
+<text x="478.0" y="427.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">16.7→9.9µs</text>
+<rect x="515" y="402" width="64" height="31" rx="4.5" fill="#a7f3d0" stroke="#6ee7b7" stroke-width="0.8"/>
+<text x="547.0" y="416" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#064e3b">1.52×</text>
+<text x="547.0" y="427.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#047857">17.2→11.3µs</text>
+<rect x="601" y="402" width="64" height="31" rx="4.5" fill="#fee2e2" stroke="#fca5a5" stroke-width="0.8"/>
+<text x="633.0" y="416" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#991b1b">0.89×</text>
+<text x="633.0" y="427.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#b91c1c">14.0→15.7µs</text>
+<rect x="670" y="402" width="64" height="31" rx="4.5" fill="#fee2e2" stroke="#fca5a5" stroke-width="0.8"/>
+<text x="702.0" y="416" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="700" fill="#991b1b">0.74×</text>
+<text x="702.0" y="427.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#b91c1c">14.4→19.4µs</text>
+<rect x="18" y="445" width="724" height="32" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+<text x="28" y="464.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#1f2328">SM12x caps:</text>
+<rect x="112" y="449.5" width="204" height="23" rx="4.5" fill="#ecfdf5" stroke="#a7f3d0"/>
+<text x="214.0" y="464.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#065f46">BF16: M ≤ 16 <tspan font-weight="500" fill="#334155">(54/54 · 1.52×–6.60×)</tspan></text>
+<rect x="324" y="449.5" width="196" height="23" rx="4.5" fill="#ecfdf5" stroke="#a7f3d0"/>
+<text x="422.0" y="464.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#065f46">FP16: M ≤ 16 <tspan font-weight="500" fill="#334155">(12/12 · 1.41×–3.70×)</tspan></text>
+<rect x="528" y="449.5" width="206" height="23" rx="4.5" fill="#eff6ff" stroke="#bfdbfe"/>
+<text x="631.0" y="464.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#1e40af">FP32: M ≤ 4 <tspan font-weight="500" fill="#334155">(1.04×–3.86×, no cast)</tspan></text>
+<rect x="18" y="487" width="11" height="11" rx="2.5" fill="#0b6b50" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="33" y="496.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.8" fill="#57606a">≥ 4.0×</text>
+<rect x="81.4" y="487" width="11" height="11" rx="2.5" fill="#1b9470" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="96.4" y="496.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.8" fill="#57606a">2.5–4.0×</text>
+<rect x="156.60000000000002" y="487" width="11" height="11" rx="2.5" fill="#a7f3d0" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="171.60000000000002" y="496.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.8" fill="#57606a">1.5–2.5×</text>
+<rect x="231.8" y="487" width="11" height="11" rx="2.5" fill="#dcfce7" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="246.8" y="496.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.8" fill="#57606a">1.0–1.5×</text>
+<rect x="307.0" y="487" width="11" height="11" rx="2.5" fill="#fee2e2" stroke="#94a3b8" stroke-width="0.6"/>
+<text x="322.0" y="496.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.8" fill="#57606a">&lt; 1.0× (cuBLAS faster)</text>
+<text x="742" y="496.5" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="9.3" fill="#64748b">Sub-label: cuBLAS → ll_fp32w (µs)</text>
 </svg>
